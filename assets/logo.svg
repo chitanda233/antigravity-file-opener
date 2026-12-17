@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="folderBack" x1="16" y1="22" x2="108" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F59E0B"/>
+      <stop offset="1" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="folderFront" x1="16" y1="42" x2="112" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBBF24"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="badgeGrad" x1="68" y1="62" x2="114" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <!-- Folder back tab -->
+  <path d="M16 33C16 26.9249 20.9249 22 27 22H49.2C52.3 22 55.25 23.31 57.33 25.6L63.5 32.4H101C107.075 32.4 112 37.3249 112 43.4V93C112 99.0751 107.075 104 101 104H27C20.9249 104 16 99.0751 16 93V33Z" fill="url(#folderBack)"/>
+  <!-- Inner document card -->
+  <rect x="26" y="34" width="76" height="44" rx="7" fill="#FFFFFF" fill-opacity="0.92"/>
+  <rect x="35" y="43" width="34" height="4.5" rx="2.25" fill="#94A3B8"/>
+  <rect x="35" y="52" width="48" height="4.5" rx="2.25" fill="#CBD5E1"/>
+  <!-- Folder front -->
+  <path d="M16 52C16 46.4772 20.4772 42 26 42H102C107.523 42 112 46.4772 112 52V93C112 99.0751 107.075 104 101 104H27C20.9249 104 16 99.0751 16 93V52Z" fill="url(#folderFront)"/>
+  <!-- Action launcher badge -->
+  <circle cx="91" cy="87" r="23" fill="url(#badgeGrad)"/>
+  <path d="M84 80H98V94M97 81L82 96" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

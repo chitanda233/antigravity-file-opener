@@ -1,0 +1,21 @@
+{
+  "name": "file-opener",
+  "displayName": "File Opener",
+  "version": "1.0.0",
+  "description": "解决 Antigravity 聊天区文件链接右键只有 Copy 的痛点：提供侧边栏全自动汇总面板（Sidecar，0 Token）与聊天气泡紧凑胶囊（MCP App），支持跨 iframe 边界的 Windows 原生悬浮右键菜单（资源管理器定位选中、默认应用打开、VS Code 跳行、Visual Studio、Antigravity、GitHub Desktop、Terminal、Git Bash、另存为、复制路径与内容）。",
+  "author": {
+    "name": "chitanda233",
+    "url": "https://github.com/chitanda233"
+  },
+  "homepage": "https://github.com/chitanda233/antigravity-file-opener",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chitanda233/antigravity-file-opener"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开 File Opener 侧边栏查看当前对话涉及的所有本地文件和目录",
+    "用内嵌文件胶囊列出当前工作区和最近交付的目录",
+    "在资源管理器中定位并打开刚才生成的文件"
+  ]
+}

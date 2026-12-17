@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>File Opener</title>
+  <script src="/preload.js"></script>
+  <link rel="stylesheet" href="/styles.css?v=1.0.0">
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="header">
+      <div class="header-top">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none">
+              <path d="M2.5 5.5A1.8 1.8 0 0 1 4.3 3.7h3.6l1.7 1.8h6.1A1.8 1.8 0 0 1 17.5 7.3v7.2a1.8 1.8 0 0 1-1.8 1.8H4.3a1.8 1.8 0 0 1-1.8-1.8V5.5Z" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M10.8 9.2h3.4v3.4M14 9.4l-4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-title">File Opener</span>
+          <span class="live-pill" title="自动增量提取当前对话的所有本地文件与目录（右键弹出 Codex 同款打开菜单）">
+            <span class="live-dot"></span>
+            <span>实时</span>
+          </span>
+        </div>
+
+        <div class="header-actions">
+          <button id="btn-back-current" type="button" class="ghost-btn sm hidden" title="回到当前活跃对话">回到当前</button>
+          <button id="btn-switcher" type="button" class="ghost-btn sm" title="切换查看历史对话涉及的文件">
+            <svg class="icon" viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h7"/></svg>
+            <span>历史对话</span>
+          </button>
+          <button id="btn-refresh" type="button" class="icon-btn" title="立即刷新并重新探测本机软件" aria-label="刷新">
+            <svg class="icon" viewBox="0 0 16 16"><path d="M13.2 8a5.2 5.2 0 1 1-1.3-3.4M13.2 2.8v2.6h-2.6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="conv-bar" class="conv-bar">
+        <div id="conv-title" class="conv-title">正在读取当前对话文件…</div>
+        <div id="conv-meta" class="conv-meta">右键任意条目弹出打开方式菜单</div>
+      </div>
+
+      <div class="search-row">
+        <div class="search-wrap">
+          <svg class="search-icon icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.3"/><path d="M10.3 10.3L13.5 13.5"/></svg>
+          <input id="search-input" type="search" class="search-input" placeholder="筛选文件名，或直接粘贴任意本地路径 / file:// 即刻打开…" autocomplete="off">
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="文件分类">
+        <button type="button" role="tab" class="tab active" data-tab="all" aria-selected="true">
+          全部<span id="badge-all" class="tab-badge">0</span>
+        </button>
+        <button type="button" role="tab" class="tab" data-tab="modified" aria-selected="false">
+          修改/产物<span id="badge-modified" class="tab-badge">0</span>
+        </button>
+        <button type="button" role="tab" class="tab" data-tab="mentioned" aria-selected="false">
+          回复提及<span id="badge-mentioned" class="tab-badge">0</span>
+        </button>
+        <button type="button" role="tab" class="tab" data-tab="folders" aria-selected="false">
+          文件夹<span id="badge-folders" class="tab-badge">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- 历史对话抽屉 -->
+    <section id="conv-drawer" class="conv-drawer hidden" aria-label="历史对话">
+      <div class="drawer-head">
+        <span class="drawer-title">切换对话文件列表</span>
+        <button id="btn-drawer-close" type="button" class="icon-btn" aria-label="关闭">
+          <svg class="icon" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+        </button>
+      </div>
+      <div id="conv-list" class="conv-list"></div>
+    </section>
+
+    <main id="main" class="main">
+      <!-- 活跃工作区与 Brain 产物目录快捷条 -->
+      <section id="quick-roots" class="quick-roots hidden"></section>
+
+      <!-- 粘贴任意路径即刻打开直达卡片 -->
+      <section id="direct-probe" class="direct-probe hidden"></section>
+
+      <!-- 主列表容器 -->
+      <section id="file-list" class="file-list"></section>
+
+      <!-- 空状态 -->
+      <section id="empty-state" class="empty-state hidden">
+        <div class="empty-icon">📁</div>
+        <div id="empty-title" class="empty-title">当前分类下暂无文件</div>
+        <div id="empty-desc" class="empty-desc">对话中引用、修改或生成的本地文件与目录会自动出现在这里，也可以在上方输入框直接粘贴任意路径打开。</div>
+      </section>
+    </main>
+
+    <!-- Codex 同款右键上下文菜单 -->
+    <div id="ctx-backdrop" class="ctx-backdrop hidden"></div>
+    <div id="ctx-menu" class="ctx-menu hidden" role="menu" aria-label="文件操作菜单"></div>
+
+    <!-- 底部轻提示 -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="/app.js?v=1.0.0"></script>
+</body>
+</html>
