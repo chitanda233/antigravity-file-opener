@@ -5,15 +5,15 @@
 <h1 align="center">Antigravity File Opener</h1>
 
 <p align="center">
-  <strong>纯本地、零外部依赖的 Google Antigravity 文件与目录快捷打开插件（Sidecar 侧边栏 + 聊天气泡 MCP App 胶囊 + Windows 原生顶层右键菜单）</strong><br />
+  <strong>纯本地、零外部依赖的 Google Antigravity 文件与目录快捷打开插件（Sidecar 侧边栏 + 聊天气泡 MCP App 胶囊 + Windows / macOS 双平台系统级原生悬浮右键菜单）</strong><br />
   彻底解决 Antigravity 聊天区文件链接右键只有 <code>Copy</code>、无法直接定位本地文件夹或用外部工具打开的痛点，1:1 复刻并增强 Codex Desktop 的原生右键文件菜单体验。
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-4f8cff?style=flat-square" alt="Version 1.0.0" />
+  <img src="https://img.shields.io/badge/version-1.1.0-4f8cff?style=flat-square" alt="Version 1.1.0" />
   <img src="https://img.shields.io/badge/dependencies-0-34d399?style=flat-square" alt="Zero Dependencies" />
   <img src="https://img.shields.io/badge/privacy-100%25%20local-a78bfa?style=flat-square" alt="100% Local" />
-  <img src="https://img.shields.io/badge/platform-Windows%20(macOS%2FLinux%20fallback)-64748b?style=flat-square" alt="Platform" />
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20(Linux%20fallback)-64748b?style=flat-square" alt="Platform" />
   <img src="https://img.shields.io/badge/license-MIT-f59e0b?style=flat-square" alt="MIT License" />
 </p>
 
@@ -41,20 +41,21 @@
   - 增量只读解析当前及历史对话的 `transcript.jsonl`（若超长回复被截断自动回查 `transcript_full.jsonl`），提取所有 `file:///` 链接（保留 `#L行号`）、`write_file` / `edit_file` / `read_file` 涉及路径、当前工作区与 `brain/<id>` 产物目录。
   - 支持按 **全部 / 修改与产物 / 回复提及 / 文件夹** 分组筛选、切换历史对话，顶部输入框还支持**直接粘贴任意本地路径或 `file://` 即刻打开**。
 
-### 2. Codex 同款原生多级右键菜单（真实 `.exe` 图标 + Win11 DWM 圆角）
+### 2. 双平台原生多级右键菜单（Windows DWM 圆角 + macOS Cocoa `NSMenu` 毛玻璃）
 - **打开文件 / 打开文件夹**：系统默认关联程序打开（相当于双击）。
-- **在 VS Code 中打开**：自动携带行号执行 `Code.exe -g "<path>:<line>"` 精准跳行。
-- **打开方式 ▸**（自动探测本机已装软件并提取真实 `.exe` 高清图标，30 分钟缓存）：
-  - `VS Code` / `Visual Studio`（`devenv.exe /Edit` 复用已有实例） / `Antigravity` / `AGY 侧栏预览`
-  - `GitHub Desktop`（自动向上定位最近的 `.git` 仓库根并 `--open-repo`）
-  - `Default app` / `File Explorer`
-  - `Terminal`（兼容 Win11 `WindowsApps\wt.exe` 重解析点直启） / `PowerShell` / `Git Bash`
-- **另存为...**：文件调起原生置顶另存为对话框；**文件夹支持一键打包另存为 `.zip`**。
-- **复制路径** / **复制正斜杠路径** / **复制文件内容**（带后端系统剪贴板兜底，不受沙盒 iframe 权限限制）。
-- **在资源管理器中打开**：原生 `explorer.exe /select,"<path>"`（开启 `windowsVerbatimArguments`，完美支持含空格/中文路径并精准高亮选中目标文件）。
+- **在 VS Code 中打开**：自动携带行号执行 `code -g "<path>:<line>"` 精准跳行（macOS 自动探测 `/Applications/Visual Studio Code.app` 内部 CLI，无需手动配 `PATH`）。
+- **打开方式 ▸**（自动探测本机已装软件并提取真实 `.exe` / `.app` 高清图标，30 分钟缓存）：
+  - **编辑器 / IDE**：`VS Code`、`Cursor`、`Visual Studio`（Windows `devenv.exe /Edit`）、`Xcode`（macOS `xed --line` 跳行）、`Antigravity`、`AGY 侧栏预览`
+  - **Git / 文件管理**：`GitHub Desktop`（自动向上定位最近的 `.git` 仓库根）、`Default app`、`File Explorer`（Windows） / `Finder`（macOS）
+  - **终端**：`Windows Terminal` / `PowerShell` / `Git Bash`（Windows）；`Terminal` / `iTerm2`（macOS）
+- **另存为...**：Windows 与 macOS 均调起系统原生另存为面板；**文件夹支持一键打包另存为 `.zip`**（Windows `Compress-Archive` / macOS `ditto`）。
+- **复制路径** / **复制正斜杠路径** / **复制文件内容**（带后端系统剪贴板 `Set-Clipboard` / `pbcopy` 兜底，不受沙盒 iframe 权限限制）。
+- **在资源管理器中打开 / 在 Finder 中显示**：Windows 执行 `explorer.exe /select,"<path>"`，macOS 执行 `open -R "<path>"`，精准打开目录并高亮选中目标文件。
 
 ### 3. 极致流畅与零常驻负担
-- **零 `node_modules` 依赖**：首次运行由 `lib/native_menu.mjs` 自动调用 Windows 系统自带 `.NET Framework csc.exe` 将 `lib/CodexMenuHost.cs` 秒编为 `~28 KB` 的 `WS_EX_TOOLWINDOW` 隐形原生宿主（绝不在任务栏或 `Alt+Tab` 闪出图标）。
+- **零 `node_modules` 依赖，首次运行自动原生编译**：
+  - **Windows**：自动调用系统自带 `.NET Framework csc.exe` 将 `lib/CodexMenuHost.cs` 秒编为 `~28 KB` 的 `WS_EX_TOOLWINDOW` 隐形宿主（不占任务栏与 `Alt+Tab`）。
+  - **macOS**：自动调用 `/usr/bin/clang -framework Cocoa` 将 `lib/CodexMenuHostMac.m` 秒编为 `NSApplicationActivationPolicyAccessory` 隐形宿主（不占 Dock 栏与 `Cmd+Tab`，原生 AppKit 毛玻璃菜单）。
 - **独立高优鼠标钩子线程**：仅在菜单打开的几秒内挂载输入钩子，首条指令零分配直通 `WM_MOUSEMOVE`（1000Hz+ 高回报率鼠标零粘滞掉帧）；支持**点击空白处/拨动滚轮秒收**，以及**菜单打开时直接右键其他文件一次直切新菜单**。
 - **空闲自动休眠**：MCP 服务与菜单宿主平时待命 `0% CPU`，闲置 10 分钟自动退出释放内存；侧边栏切到后台自动停止轮询。
 
@@ -97,7 +98,8 @@ file-opener/
 ├── assets/logo.svg              # 插件图标
 ├── lib/
 │   ├── CodexMenuHost.cs         # Windows 原生 DWM 圆角顶层右键菜单宿主源码（首次运行自动编译）
-│   ├── native_menu.mjs          # 预热式菜单进程桥接与空闲休眠管理
+│   ├── CodexMenuHostMac.m       # macOS 原生 Cocoa NSMenu 毛玻璃顶层菜单宿主源码（首次运行自动编译）
+│   ├── native_menu.mjs          # 双平台预热式菜单进程桥接与空闲休眠管理
 │   ├── opener.mjs               # 本机软件探测与打开/定位/终端/剪贴板/另存为引擎
 │   └── transcript_files.mjs     # O(delta) 字节增量解析 transcript.jsonl 提取器
 ├── mcp/

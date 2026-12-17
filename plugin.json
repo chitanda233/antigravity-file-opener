@@ -1,8 +1,8 @@
 {
   "name": "file-opener",
   "displayName": "File Opener",
-  "version": "1.0.0",
-  "description": "解决 Antigravity 聊天区文件链接右键只有 Copy 的痛点：提供侧边栏全自动汇总面板（Sidecar，0 Token）与聊天气泡紧凑胶囊（MCP App），支持跨 iframe 边界的 Windows 原生悬浮右键菜单（资源管理器定位选中、默认应用打开、VS Code 跳行、Visual Studio、Antigravity、GitHub Desktop、Terminal、Git Bash、另存为、复制路径与内容）。",
+  "version": "1.1.0",
+  "description": "解决 Antigravity 聊天区文件链接右键只有 Copy 的痛点：提供侧边栏全自动汇总面板（Sidecar，0 Token）与聊天气泡紧凑胶囊（MCP App），支持跨 iframe 边界的 Windows / macOS 系统级原生悬浮右键菜单（资源管理器/Finder 定位选中、默认应用、VS Code/Cursor/Xcode/Visual Studio、Antigravity、GitHub Desktop、Terminal/iTerm2/Git Bash、另存为、复制路径与内容）。",
   "author": {
     "name": "chitanda233",
     "url": "https://github.com/chitanda233"

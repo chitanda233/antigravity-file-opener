@@ -4,5 +4,6 @@ Thumbs.db
 *.exe
 *.dll
 *.pdb
+lib/CodexMenuHostMac
 node_modules/
 .tmp/
